@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Countdown</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 50%, #1a2a1a 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #e0e0e0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .skull-clock {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+        }
+
+        .clock-ring {
+            width: 180px;
+            height: 180px;
+            border: 4px solid #9b59b6;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            box-shadow: 
+                0 0 20px rgba(155, 89, 182, 0.5),
+                inset 0 0 20px rgba(155, 89, 182, 0.2);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(155, 89, 182, 0.5), inset 0 0 20px rgba(155, 89, 182, 0.2); }
+            50% { box-shadow: 0 0 35px rgba(155, 89, 182, 0.8), inset 0 0 30px rgba(155, 89, 182, 0.3); }
+        }
+
+        .skull {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 80px;
+            filter: drop-shadow(0 0 10px rgba(144, 238, 144, 0.6));
+        }
+
+        .clock-hand {
+            position: absolute;
+            top: 22px;
+            left: 50%;
+            width: 3px;
+            height: 45px;
+            background: linear-gradient(to top, #90ee90, #98fb98);
+            transform-origin: bottom center;
+            border-radius: 2px;
+            box-shadow: 0 0 8px rgba(144, 238, 144, 0.8);
+        }
+
+        .title {
+            font-size: 1.2rem;
+            color: #90ee90;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(144, 238, 144, 0.5);
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: #b19cd9;
+            margin-bottom: 40px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .countdown {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .time-block {
+            background: rgba(155, 89, 182, 0.15);
+            border: 2px solid rgba(155, 89, 182, 0.4);
+            border-radius: 12px;
+            padding: 20px 15px;
+            min-width: 90px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .time-block:hover {
+            transform: translateY(-5px);
+            border-color: #90ee90;
+            box-shadow: 0 10px 30px rgba(144, 238, 144, 0.2);
+        }
+
+        .time-value {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(155, 89, 182, 0.8);
+            line-height: 1;
+        }
+
+        .time-label {
+            font-size: 0.75rem;
+            color: #90ee90;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+
+        .target-date {
+            font-size: 1rem;
+            color: #b19cd9;
+            margin-top: 20px;
+        }
+
+        .target-date span {
+            color: #90ee90;
+            font-weight: 600;
+        }
+
+        .footer-text {
+            position: fixed;
+            bottom: 20px;
+            font-size: 0.8rem;
+            color: rgba(144, 238, 144, 0.6);
+            letter-spacing: 1px;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10px;
+                opacity: 1;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                top: 100vh;
+                opacity: 0;
+                transform: translateX(100px) rotate(720deg);
+            }
+        }
+
+        .celebration-text {
+            display: none;
+            font-size: 2rem;
+            color: #90ee90;
+            animation: bounce 0.5s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+
+        @media (max-width: 500px) {
+            .time-block {
+                min-width: 70px;
+                padding: 15px 10px;
+            }
+            .time-value {
+                font-size: 2rem;
+            }
+            .countdown {
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="skull-clock">
+            <div class="clock-ring"></div>
+            <div class="skull">💀</div>
+            <div class="clock-hand" id="clockHand"></div>
+        </div>
+
+        <div class="title">Birthday Countdown</div>
+        <div class="subtitle">One step closer to the inevitable ✨</div>
+
+        <div class="countdown" id="countdown">
+            <div class="time-block">
+                <div class="time-value" id="days">000</div>
+                <div class="time-label">Days</div>
+            </div>
+            <div class="time-block">
+                <div class="time-value" id="hours">00</div>
+                <div class="time-label">Hours</div>
+            </div>
+            <div class="time-block">
+                <div class="time-value" id="minutes">00</div>
+                <div class="time-label">Minutes</div>
+            </div>
+            <div class="time-block">
+                <div class="time-value" id="seconds">00</div>
+                <div class="time-label">Seconds</div>
+            </div>
+        </div>
+
+        <div class="celebration-text" id="celebration">🎂 Happy Birthday! 🎂</div>
+
+        <div class="target-date">
+            Next milestone: <span id="targetDate">April 16, 2026</span> at 12:00 PM PT
+        </div>
+    </div>
+
+    <div class="footer-text">memento mori 💀</div>
+
+    <script>
+        // Target: April 16, 2026 at 12:00 PM PT (Pacific Time)
+        let targetYear = 2026;
+        
+        function getTargetDate() {
+            // Create date in PT (America/Los_Angeles)
+            // April 16 at 12:00 PM PT
+            const target = new Date(`April 16, ${targetYear} 12:00:00 GMT-0700`);
+            return target;
+        }
+
+        function updateCountdown() {
+            const now = new Date();
+            let target = getTargetDate();
+            
+            // If we've passed this year's birthday, set to next year
+            if (now >= target) {
+                celebrate();
+                targetYear++;
+                target = getTargetDate();
+                document.getElementById('targetDate').textContent = `April 16, ${targetYear}`;
+            }
+
+            const diff = target - now;
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(3, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+
+            // Rotate clock hand based on seconds
+            const rotation = (seconds / 60) * 360 - 180;
+            document.getElementById('clockHand').style.transform = `translateX(-50%) rotate(${rotation}deg)`;
+        }
+
+        function celebrate() {
+            // Show celebration text briefly
+            const celebrationEl = document.getElementById('celebration');
+            celebrationEl.style.display = 'block';
+            setTimeout(() => {
+                celebrationEl.style.display = 'none';
+            }, 5000);
+
+            // Launch confetti
+            launchConfetti();
+        }
+
+        function launchConfetti() {
+            const colors = ['#9b59b6', '#90ee90', '#b19cd9', '#98fb98', '#8e44ad', '#7cfc00'];
+            const shapes = ['●', '■', '▲', '★', '💀', '🎂', '🎉'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    createConfetti(colors, shapes);
+                }, i * 30);
+            }
+        }
+
+        function createConfetti(colors, shapes) {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+            confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+            
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => {
+                confetti.remove();
+            }, 5000);
+        }
+
+        // Initial update
+        updateCountdown();
+        
+        // Update every second
+        setInterval(updateCountdown, 1000);
+
+        // Check if current date is already past 2026 target
+        const now = new Date();
+        const initial2026 = new Date('April 16, 2026 12:00:00 GMT-0700');
+        if (now >= initial2026) {
+            targetYear = now.getFullYear();
+            const thisYearBday = new Date(`April 16, ${targetYear} 12:00:00 GMT-0700`);
+            if (now >= thisYearBday) {
+                targetYear++;
+            }
+            document.getElementById('targetDate').textContent = `April 16, ${targetYear}`;
+        }
+    </script>
+</body>
+</html>
