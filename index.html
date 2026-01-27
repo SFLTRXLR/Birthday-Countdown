@@ -66,12 +66,12 @@
 
         .clock-hand {
             position: absolute;
-            top: 22px;
+            top: 90px;
             left: 50%;
             width: 3px;
             height: 45px;
             background: linear-gradient(to top, #90ee90, #98fb98);
-            transform-origin: bottom center;
+            transform-origin: top center;
             border-radius: 2px;
             box-shadow: 0 0 8px rgba(144, 238, 144, 0.8);
         }
@@ -275,7 +275,7 @@
             document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
 
             // Rotate clock hand based on seconds
-            const rotation = 180 - (seconds / 60) * 360;
+            const rotation = (seconds / 60) * 360;
             document.getElementById('clockHand').style.transform = `translateX(-50%) rotate(${rotation}deg)`;
         }
 
