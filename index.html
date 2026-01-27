@@ -240,13 +240,13 @@
     <div class="footer-text">memento mori 💀</div>
 
     <script>
-        // Target: April 16, 2026 at 12:00 PM PT (Pacific Time)
+        // Target: April 16, 2026 at 17:00 PM PT (Pacific Time)
         let targetYear = 2026;
         
         function getTargetDate() {
             // Create date in PT (America/Los_Angeles)
-            // April 16 at 12:00 PM PT
-            const target = new Date(`April 16, ${targetYear} 12:00:00 GMT-0700`);
+            // April 16 at 17:00 PM PT
+            const target = new Date(`April 16, ${targetYear} 17:00:00 GMT-0700`);
             return target;
         }
 
@@ -275,7 +275,7 @@
             document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
 
             // Rotate clock hand based on seconds
-            const rotation = (seconds / 60) * 360 - 180;
+            const rotation = (seconds / 60) * 360;
             document.getElementById('clockHand').style.transform = `translateX(-50%) rotate(${rotation}deg)`;
         }
 
