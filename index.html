@@ -233,7 +233,7 @@
         <div class="celebration-text" id="celebration">🎂 Happy Birthday! 🎂</div>
 
         <div class="target-date">
-            Next milestone: <span id="targetDate">April 16, 2026</span> at 12:00 PM PT
+            Next milestone: <span id="targetDate">April 16, 2026</span> at 17:00 PM PT
         </div>
     </div>
 
@@ -275,7 +275,7 @@
             document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
 
             // Rotate clock hand based on seconds
-            const rotation = (seconds / 60) * 360;
+            const rotation = 180 + (seconds / 60) * 360;
             document.getElementById('clockHand').style.transform = `translateX(-50%) rotate(${rotation}deg)`;
         }
 
